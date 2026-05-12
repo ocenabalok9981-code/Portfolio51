@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>China & Africa Policy | Aesthetic Mega Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Hind Siliguri',sans-serif;
+background:#050816;
+color:white;
+overflow-x:hidden;
+line-height:1.8;
+}
+
+/* Animated Background */
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 20%, rgba(0,255,255,.15), transparent 25%),
+radial-gradient(circle at 80% 30%, rgba(255,0,150,.15), transparent 25%),
+radial-gradient(circle at 50% 80%, rgba(255,255,0,.08), transparent 25%);
+z-index:-2;
+animation:bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove{
+0%{transform:scale(1);}
+100%{transform:scale(1.1);}
+}
+
+/* Floating stars */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 4s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:.2;}
+50%{opacity:1;}
+}
+
+/* Navbar */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(12px);
+background:rgba(0,0,0,.4);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+background:linear-gradient(to right,#00ffe7,#ff00ea);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#00ffe7;
+}
+
+/* Hero */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:120px 8%;
+position:relative;
+}
+
+.hero-content{
+max-width:1000px;
+animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(80px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.hero h1{
+font-size:72px;
+line-height:1.1;
+margin-bottom:25px;
+background:linear-gradient(to right,#00ffe7,#ffffff,#ff00ea);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:22px;
+color:#d7d7d7;
+margin-bottom:40px;
+}
+
+.hero-btn{
+padding:16px 40px;
+border:none;
+border-radius:50px;
+font-size:18px;
+background:linear-gradient(45deg,#00ffe7,#ff00ea);
+color:white;
+cursor:pointer;
+font-weight:bold;
+transition:.4s;
+box-shadow:0 0 25px rgba(255,0,200,.4);
+}
+
+.hero-btn:hover{
+transform:scale(1.08);
+}
+
+/* Floating Globe */
+
+.globe{
+width:280px;
+height:280px;
+margin:40px auto;
+border-radius:50%;
+background:
+url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+background-size:cover;
+box-shadow:
+0 0 60px cyan,
+0 0 120px rgba(0,255,255,.4);
+animation:rotateGlobe 25s linear infinite;
+}
+
+@keyframes rotateGlobe{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+/* Sections */
+
+section{
+padding:110px 10%;
+}
+
+.section-title{
+font-size:54px;
+margin-bottom:25px;
+background:linear-gradient(to right,#00ffe7,#ff00ea);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-align:center;
+}
+
+.section-sub{
+text-align:center;
+margin-bottom:70px;
+font-size:20px;
+color:#cccccc;
+}
+
+/* Cards */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.card{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.12);
+border-radius:25px;
+padding:35px;
+backdrop-filter:blur(12px);
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+width:150%;
+height:150%;
+background:linear-gradient(45deg,transparent,rgba(255,255,255,.08),transparent);
+transform:rotate(35deg);
+top:-120%;
+left:-120%;
+transition:1s;
+}
+
+.card:hover::before{
+top:100%;
+left:100%;
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.02);
+box-shadow:0 0 30px rgba(0,255,255,.25);
+}
+
+.card h3{
+font-size:30px;
+margin-bottom:18px;
+color:#00ffe7;
+}
+
+.card p{
+font-size:18px;
+color:#e8e8e8;
+}
+
+/* Timeline */
+
+.timeline{
+position:relative;
+max-width:1200px;
+margin:auto;
+}
+
+.timeline::after{
+content:'';
+position:absolute;
+width:6px;
+background:#00ffe7;
+top:0;
+bottom:0;
+left:50%;
+margin-left:-3px;
+}
+
+.container{
+padding:20px 50px;
+position:relative;
+width:50%;
+}
+
+.container.left{
+left:0;
+}
+
+.container.right{
+left:50%;
+}
+
+.content{
+padding:30px;
+background:rgba(255,255,255,.06);
+position:relative;
+border-radius:20px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.15);
+}
+
+.content h2{
+color:#ff00ea;
+margin-bottom:15px;
+}
+
+/* Cartoon Box */
+
+.cartoon-box{
+margin-top:50px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.character{
+width:180px;
+height:180px;
+background:linear-gradient(145deg,#00ffe7,#006eff);
+border-radius:50%;
+position:relative;
+box-shadow:0 0 40px rgba(0,255,255,.5);
+animation:float 4s infinite ease-in-out;
+}
+
+.character::before{
+content:"👨‍💼";
+font-size:90px;
+position:absolute;
+top:35px;
+left:45px;
+}
+
+.character.africa{
+background:linear-gradient(145deg,#ff00ea,#ff7300);
+}
+
+.character.africa::before{
+content:"🌍";
+left:42px;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-20px);
+}
+}
+
+/* Table */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:50px;
+overflow:hidden;
+border-radius:20px;
+}
+
+table th{
+background:#00ffe7;
+color:black;
+padding:18px;
+font-size:20px;
+}
+
+table td{
+padding:20px;
+background:rgba(255,255,255,.05);
+border-bottom:1px solid rgba(255,255,255,.08);
+font-size:18px;
+}
+
+/* Quote */
+
+.quote{
+margin-top:60px;
+padding:50px;
+text-align:center;
+background:linear-gradient(135deg,rgba(255,0,234,.2),rgba(0,255,231,.15));
+border-radius:30px;
+font-size:30px;
+font-weight:bold;
+line-height:1.6;
+}
+
+/* Footer */
+
+footer{
+padding:60px 10%;
+text-align:center;
+background:black;
+margin-top:100px;
+}
+
+footer h2{
+font-size:38px;
+margin-bottom:20px;
+background:linear-gradient(to right,#00ffe7,#ff00ea);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+footer p{
+color:#aaa;
+font-size:18px;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:48px;
+}
+
+.timeline::after{
+left:20px;
+}
+
+.container{
+width:100%;
+padding-left:70px;
+padding-right:20px;
+}
+
+.container.right{
+left:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars">
+<div class="star" style="top:10%;left:15%;"></div>
+<div class="star" style="top:20%;left:80%;"></div>
+<div class="star" style="top:60%;left:70%;"></div>
+<div class="star" style="top:40%;left:30%;"></div>
+<div class="star" style="top:75%;left:50%;"></div>
+<div class="star" style="top:85%;left:90%;"></div>
+</div>
+
+<nav>
+<div class="logo">China × Africa</div>
+
+<ul>
+<li><a href="#history">ইতিহাস</a></li>
+<li><a href="#timeline">পর্যায়</a></li>
+<li><a href="#features">বৈশিষ্ট্য</a></li>
+<li><a href="#future">ভবিষ্যৎ</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>চীনের আফ্রিকা নীতি</h1>
+
+<p>
+১৯৪৯ সালের পর থেকে আফ্রিকায় চীনের রাজনৈতিক, অর্থনৈতিক,
+কৌশলগত ও বৈশ্বিক প্রভাব বিস্তারের এক বিশাল ইতিহাস।
+</p>
+
+<button class="hero-btn">
+Explore The Strategy
+</button>
+
+<div class="globe"></div>
+
+</div>
+
+</section>
+
+<section id="history">
+
+<h2 class="section-title">নীতির সূচনা</h2>
+
+<p class="section-sub">
+চীন আফ্রিকাকে শুধুমাত্র একটি মহাদেশ হিসেবে দেখেনি,
+বরং বিশ্ব রাজনীতিতে নিজেদের অবস্থান শক্তিশালী করার সবচেয়ে বড় মঞ্চ হিসেবে ব্যবহার করেছে।
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>🏛 উপনিবেশ বিরোধিতা</h3>
+<p>
+চীন আফ্রিকার স্বাধীনতা আন্দোলনকে সমর্থন করে।
+আলজেরিয়া, অ্যাঙ্গোলা সহ বহু দেশে সামরিক ও আর্থিক সহায়তা দেয়।
+এতে আফ্রিকার জনগণের কাছে চীন ‘বন্ধু রাষ্ট্র’ হিসেবে পরিচিতি পায়।
+</p>
+</div>
+
+<div class="card">
+<h3>🌐 জাতিসংঘে বিজয়</h3>
+<p>
+১৯৭১ সালে আফ্রিকার ২৬টি দেশের ভোটের কারণে
+তাইওয়ানের পরিবর্তে গণপ্রজাতন্ত্রী চীন জাতিসংঘে আসন লাভ করে।
+এটি ছিল চীনের কূটনৈতিক ইতিহাসের অন্যতম বড় সাফল্য।
+</p>
+</div>
+
+<div class="card">
+<h3>🚆 তানজাম রেলওয়ে</h3>
+<p>
+তানজানিয়া ও জাম্বিয়ার মধ্যে তৈরি Tanzam Railway
+ছিল চীনের ‘বন্ধুত্বের প্রতীক’।
+তখন চীন নিজেই গরিব দেশ ছিল,
+তবুও বিশাল রেললাইন তৈরি করে দেয়।
+</p>
+</div>
+
+</div>
+
+<div class="cartoon-box">
+
+<div class="character"></div>
+
+<div class="character africa"></div>
+
+</div>
+
+</section>
+
+<section id="timeline">
+
+<h2 class="section-title">তিনটি ঐতিহাসিক পর্যায়</h2>
+
+<p class="section-sub">
+চীনের আফ্রিকা নীতির বিবর্তন ধাপে ধাপে পরিবর্তিত হয়েছে।
+</p>
+
+<div class="timeline">
+
+<div class="container left">
+<div class="content">
+<h2>১ম পর্যায় (১৯৫০-১৯৭০)</h2>
+<p>
+এটি ছিল আদর্শিক ও রাজনৈতিক সময়।
+চীন পশ্চিমা বিশ্বের বিরুদ্ধে নিজেদের শক্তিশালী অবস্থান তৈরি করে।
+আফ্রিকার স্বাধীনতা আন্দোলনের পাশে দাঁড়ায়।
+</p>
+</div>
+</div>
+
+<div class="container right">
+<div class="content">
+<h2>২য় পর্যায় (১৯৮০-১৯৯০)</h2>
+<p>
+দেং জিয়াওপিং অর্থনৈতিক সংস্কার শুরু করলে
+চীন ‘সাহায্য’ থেকে ‘ব্যবসায়িক অংশীদারিত্বে’ রূপ নেয়।
+Win-Win Cooperation ধারণা জনপ্রিয় হয়।
+</p>
+</div>
+</div>
+
+<div class="container left">
+<div class="content">
+<h2>৩য় পর্যায় (২০০০-বর্তমান)</h2>
+<p>
+চীন আফ্রিকার সবচেয়ে বড় বাণিজ্যিক অংশীদার হয়ে ওঠে।
+FOCAC, BRI, অবকাঠামো, বন্দর, বিদ্যুৎ কেন্দ্র —
+সব মিলিয়ে বিশাল কৌশলগত প্রভাব তৈরি হয়।
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">FOCAC ও BRI</h2>
+
+<p class="section-sub">
+চীনের আধুনিক আফ্রিকা নীতির সবচেয়ে শক্তিশালী দুটি হাতিয়ার।
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>🤝 FOCAC</h3>
+<p>
+২০০০ সালে Forum on China-Africa Cooperation গঠন করা হয়।
+প্রতি তিন বছর অন্তর বিশাল সম্মেলন হয়,
+যেখানে বিনিয়োগ, বাণিজ্য ও উন্নয়ন পরিকল্পনা ঘোষণা করা হয়।
+</p>
+</div>
+
+<div class="card">
+<h3>🛣 BRI</h3>
+<p>
+Belt and Road Initiative হলো চীনের বৈশ্বিক অবকাঠামো প্রকল্প।
+আফ্রিকায় বন্দর, সেতু, হাইওয়ে, রেললাইন ও বিদ্যুৎকেন্দ্র নির্মাণ করা হচ্ছে।
+</p>
+</div>
+
+<div class="card">
+<h3>⛽ সম্পদের অনুসন্ধান</h3>
+<p>
+চীনের শিল্পের জন্য তেল, তামা, কোবাল্ট অত্যন্ত প্রয়োজন।
+আফ্রিকা এই সম্পদের বিশাল উৎস।
+এছাড়া আফ্রিকা চীনা পণ্যের বড় বাজার।
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<h2 class="section-title">মূল বৈশিষ্ট্য</h2>
+
+<p class="section-sub">
+এক নজরে চীনের আফ্রিকা নীতির প্রধান বৈশিষ্ট্য।
+</p>
+
+<table>
+
+<tr>
+<th>বৈশিষ্ট্য</th>
+<th>ব্যাখ্যা</th>
+</tr>
+
+<tr>
+<td>এক চীন নীতি</td>
+<td>
+যেসব দেশ তাইওয়ানকে স্বীকৃতি দেয় না,
+চীন শুধুমাত্র তাদের সাথে ঘনিষ্ঠ সম্পর্ক গড়ে তোলে।
+</td>
+</tr>
+
+<tr>
+<td>অবকাঠামো উন্নয়ন</td>
+<td>
+রাস্তা, রেললাইন, স্টেডিয়াম, বন্দর, সেতু নির্মাণ করে
+চীন দৃশ্যমান উন্নয়ন ঘটায়।
+</td>
+</tr>
+
+<tr>
+<td>ঋণ কূটনীতি</td>
+<td>
+বড় ঋণ প্রদানের মাধ্যমে অনেক দেশকে
+চীনের ওপর নির্ভরশীল করার অভিযোগ রয়েছে।
+</td>
+</tr>
+
+<tr>
+<td>শূন্য শুল্ক সুবিধা</td>
+<td>
+২০২৬ সালের ঘোষণা অনুযায়ী
+আফ্রিকার প্রায় সব দেশের পণ্যে শূন্য শুল্ক সুবিধা দেওয়া হচ্ছে।
+</td>
+</tr>
+
+<tr>
+<td>হস্তক্ষেপ না করা</td>
+<td>
+চীন অন্য দেশের অভ্যন্তরীণ বিষয়ে মন্তব্য করে না,
+যা অনেক আফ্রিকান সরকারের কাছে আকর্ষণীয়।
+</td>
+</tr>
+
+</table>
+
+</section>
+
+<section>
+
+<h2 class="section-title">সমালোচনা বনাম সমর্থন</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>⚠ সমালোচনা</h3>
+
+<p>
+অনেক পশ্চিমা বিশ্লেষক মনে করেন,
+চীন আফ্রিকাকে ঋণের ফাঁদে ফেলছে।
+স্থানীয় শিল্প ক্ষতিগ্রস্ত হচ্ছে।
+কিছু ক্ষেত্রে শ্রমিক অধিকার নিয়েও অভিযোগ রয়েছে।
+</p>
+
+</div>
+
+<div class="card">
+<h3>✅ সমর্থন</h3>
+
+<p>
+আফ্রিকার বহু দেশ মনে করে,
+চীন দ্রুত উন্নয়ন করে দেয়।
+পশ্চিমাদের মতো বেশি শর্ত দেয় না।
+ফলে উন্নয়ন প্রকল্প দ্রুত বাস্তবায়ন হয়।
+</p>
+
+</div>
+
+</div>
+
+<div class="quote">
+“বিপ্লবী বন্ধুত্ব থেকে ব্যবসায়িক ও কৌশলগত অংশীদারিত্ব —
+চীনের আফ্রিকা নীতি এখন বৈশ্বিক শক্তির অন্যতম বড় অধ্যায়।”
+</div>
+
+</section>
+
+<section id="future">
+
+<h2 class="section-title">ভবিষ্যৎ কী?</h2>
+
+<p class="section-sub">
+আগামী দশকে আফ্রিকায় চীনের প্রভাব আরও বাড়তে পারে।
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>🌍 বৈশ্বিক শক্তি</h3>
+<p>
+আফ্রিকার সমর্থন চীনের আন্তর্জাতিক প্রভাব বাড়াবে।
+জাতিসংঘসহ বৈশ্বিক ফোরামে আফ্রিকার ভোট অত্যন্ত গুরুত্বপূর্ণ।
+</p>
+</div>
+
+<div class="card">
+<h3>📱 ডিজিটাল আফ্রিকা</h3>
+<p>
+চীন এখন 5G, AI, স্মার্ট সিটি ও ডিজিটাল অবকাঠামোতেও
+আফ্রিকায় বিনিয়োগ করছে।
+</p>
+</div>
+
+<div class="card">
+<h3>🚀 নতুন যুগ</h3>
+<p>
+ভবিষ্যতে আফ্রিকা হবে চীন-যুক্তরাষ্ট্র প্রতিযোগিতার অন্যতম প্রধান ক্ষেত্র।
+</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>China × Africa Policy</h2>
+
+<p>
+Aesthetic Educational Mega Website • Designed with 2D + 3D Effects •
+Made for Fast Learning & Easy Memorization
+</p>
+
+</footer>
+
+</body>
+</html>
